@@ -77,19 +77,19 @@
 		<plugins>
 			<plugin>
 				<artifactId>maven-archetype-plugin</artifactId>
-				<version>3.0.0</version>
+				<version>3.4.1</version>
 				<extensions>true</extensions>
 				<configuration>
 					<skip>${skipTests}</skip>
 				</configuration>
 			</plugin>
 			<plugin>
-			   <groupId>org.eclipse.tycho</groupId>
-			   <artifactId>tycho-compiler-plugin</artifactId>
-			   <version>${tycho-version}</version>
-			   <configuration>
-			      <useProjectSettings>false</useProjectSettings>
-			   </configuration>
+				 <groupId>org.eclipse.tycho</groupId>
+				 <artifactId>tycho-compiler-plugin</artifactId>
+				 <version>${tycho-version}</version>
+				 <configuration>
+						<useProjectSettings>false</useProjectSettings>
+				 </configuration>
 			</plugin>
 		</plugins>
 	</build>
