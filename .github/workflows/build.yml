@@ -197,7 +197,7 @@ jobs:
 
       - name: Generate test report on failure
         if: failure()
-        uses: dorny/test-reporter@dc3a92680fcc15842eef52e8c4606ea7ce6bd3f3 # v2.1.1
+        uses: step-security/test-reporter@04040eb9da97867158b502996e013295876e7926 # v2.1.1
         with:
           name: QA Test Report
           reporter: java-junit
