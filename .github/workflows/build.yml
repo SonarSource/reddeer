@@ -22,8 +22,8 @@ jobs:
     runs-on: github-ubuntu-latest-s
     name: Build Project
     steps:
-      - uses: actions/checkout@v5
-      - uses: jdx/mise-action@c37c93293d6b742fc901e1406b8f764f6fb19dac # v2.4.4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: jdx/mise-action@924e7c586e33d7d4bae9c14e26c5d22e2beb6e78 # v5.3.0
         with:
           version: 2025.9.12
 
@@ -67,7 +67,7 @@ jobs:
 
       - name: Upload P2 Repository
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
           name: p2-repository
           path: site/target/org.eclipse.reddeer.site-*.zip
@@ -105,9 +105,9 @@ jobs:
       DISPLAY: :10
       MAVEN_OPTS: -Xmx3072m
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
 
-      - uses: jdx/mise-action@c37c93293d6b742fc901e1406b8f764f6fb19dac # v2.4.4
+      - uses: jdx/mise-action@924e7c586e33d7d4bae9c14e26c5d22e2beb6e78 # v5.3.0
         with:
           version: 2025.9.12
 
@@ -179,7 +179,7 @@ jobs:
 
       - name: Upload video recording
         if: always() && !cancelled()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
           name: recording-${{ matrix.bundle }}
           path: ${{ github.workspace }}/${{ matrix.bundle }}.mp4
@@ -187,7 +187,7 @@ jobs:
 
       - name: Upload test results
         if: always() && !cancelled()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
           name: test-results-${{ matrix.bundle }}
           path: |
@@ -197,7 +197,7 @@ jobs:
 
       - name: Generate test report on failure
         if: failure()
-        uses: dorny/test-reporter@dc3a92680fcc15842eef52e8c4606ea7ce6bd3f3 # v2.1.1
+        uses: dorny/test-reporter@cfe4f467e06cc05e761e95598cef167f4cdde525 # v3.3.1
         with:
           name: QA Test Report
           reporter: java-junit
@@ -215,7 +215,7 @@ jobs:
     name: Promote
 
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
 
       - uses: SonarSource/ci-github-actions/promote@v2
         with:
